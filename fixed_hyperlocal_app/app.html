@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hyperlocal Gig Economy for Women</title>
+    <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+
+    <!-- LOGIN WITH OTP -->
+    <div id="login" class="container">
+        <h1>Hyperlocal Gig Economy for Women</h1>
+        <h3>Jobs for Women & Students</h3>
+
+        <input id="mobile" type="tel" maxlength="10" placeholder="Enter Mobile Number" />
+        <br />
+        <button onclick="sendOTP()">Send OTP</button>
+
+        <div id="otpBox" style="display:none;">
+            <input id="otp" type="number" placeholder="Enter OTP" />
+            <br />
+            <button onclick="verifyOTP()">Verify OTP</button>
+        </div>
+    </div>
+
+    <!-- JOBS -->
+    <div id="jobs" class="container hidden">
+        <h2>Find Jobs</h2>
+
+        <input id="search" placeholder="Search job..." onkeyup="filterJobs()" />
+
+        <select id="category" onchange="filterJobs()">
+            <option value="all">All</option>
+            <option value="work">Work From Home</option>
+            <option value="part">Part-Time</option>
+            <option value="full">Full-Time</option>
+        </select>
+
+        <select id="salary" onchange="filterJobs()">
+            <option value="all">All Salaries</option>
+            <option value="low">Below 10k</option>
+            <option value="mid">10k - 20k</option>
+            <option value="high">Above 20k</option>
+        </select>
+
+        <div class="cards" id="jobCards"></div>
+    </div>
+
+    <!-- DETAILS -->
+    <div id="details" class="container hidden"></div>
+
+    <!-- APPLY -->
+    <div id="applyForm" class="container hidden">
+        <div class="box">
+            <h2>Apply</h2>
+            <input id="name" placeholder="Name" />
+            <input id="applyMobile" placeholder="Mobile" />
+            <input id="location" placeholder="Location" />
+            <textarea id="reason" placeholder="Why hire you?"></textarea>
+            <button onclick="submitForm()">Submit</button>
+            <br /><br />
+            <button onclick="backToJobs()">Back</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
